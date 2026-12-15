@@ -1,0 +1,6 @@
+# Agent layer only. Install with the frustra environment's Python:
+#   /nfshome/zelizalde/miniconda3/envs/frustra/bin/python -m pip install -r requirements.txt
+# That environment already provides torch, transformers, FrustraMPNN, and
+# FrustrAI-Seq. This file does not reinstall them.
+mcp>=1.0
+pytest>=8
