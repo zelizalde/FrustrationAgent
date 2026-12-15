@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+title: FrustrationAgent
+message: "If you use FrustrationAgent in your research, please cite it as below."
+type: software
+authors:
+  - name: Verkhivker Research Group
+    website: "https://github.com/Verkhivker-Research-Group"
+repository-code: "https://github.com/zelizalde/FrustrationAgent"
+url: "https://github.com/zelizalde/FrustrationAgent"
+license: Apache-2.0
+version: "0.1.0"
+date-released: "2026-12-15"
+keywords:
+  - bioinformatics
+  - frustration
+  - allostery
+  - protein-structures
