@@ -1,0 +1,65 @@
+{
+  "question": "What is the frustration class of the allosteric residue in CASBench, PDB 11ba, chain A, residue 14, and which tool produced that class?",
+  "calls": [
+    {
+      "tool": "lookup_residue",
+      "arguments": {
+        "dataset": "casbench",
+        "pdb_id": "11ba",
+        "chain": "A",
+        "residue": 14,
+        "icode": ""
+      }
+    }
+  ],
+  "results": [
+    {
+      "tool": "lookup_residue",
+      "arguments": {
+        "dataset": "casbench",
+        "pdb_id": "11ba",
+        "chain": "A",
+        "residue": 14,
+        "icode": ""
+      },
+      "result": {
+        "found": true,
+        "dataset": "casbench",
+        "pdb_id": "11ba",
+        "chain_id": "A",
+        "residue": 14,
+        "icode": "",
+        "site_label": "allosteric",
+        "model_name": "LBS-pLM",
+        "pred_binding_score": "0.662109",
+        "protein_id": "P00669",
+        "entry_id": "cas0051",
+        "wildtype": "D",
+        "frustrampnn": "-0.2343211024999618",
+        "frustraiseq": "0.5615301132202148",
+        "frustration_class": "2"
+      }
+    }
+  ],
+  "answer": {
+    "citations": [
+      {
+        "dataset": "casbench",
+        "pdb_id": "11ba",
+        "chain_id": "A",
+        "residue": 14,
+        "icode": "",
+        "site_label": "allosteric",
+        "tool": "frustraiseq",
+        "frustration_value": "0.5615301132202148",
+        "frustration_class": 2,
+        "pred_binding_score": "0.662109"
+      }
+    ],
+    "text": "The allosteric residue in CASBench, PDB 11ba, chain A, residue 14 has FrustrAI-Seq frustration 0.5615301132202148. That value is 0.55 or higher, so the frustration class is 2 (minimally frustrated). The stored frustration_class is 2 and was produced by FrustrAI-Seq. The LBS-pLM binding probability is 0.662109."
+  },
+  "critic": {
+    "decision": "accept",
+    "reasons": []
+  }
+}
