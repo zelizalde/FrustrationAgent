@@ -1,0 +1,32 @@
+[
+  {
+    "id": "dev-11ba-class",
+    "difficulty": "simple",
+    "tasks": 1,
+    "prompt": "What is the frustration class of CASBench PDB 11ba chain A residue 14, and which tool produced the stored class?"
+  },
+  {
+    "id": "dev-missing",
+    "difficulty": "simple",
+    "tasks": 1,
+    "prompt": "Look up CASBench PDB 9zzz chain A residue 10."
+  },
+  {
+    "id": "dev-blank-score",
+    "difficulty": "medium",
+    "tasks": 1,
+    "prompt": "Look up CASBench PDB 1a9x chain A residue 1038 and say whether a binding probability is stored."
+  },
+  {
+    "id": "dev-11ba-sites",
+    "difficulty": "medium",
+    "tasks": 1,
+    "prompt": "Compare the labeled sites on CASBench PDB 11ba."
+  },
+  {
+    "id": "dev-11ba-both",
+    "difficulty": "complex",
+    "tasks": 2,
+    "prompt": "Look up CASBench PDB 11ba chain A residue 14 and compare the labeled sites on that structure."
+  }
+]

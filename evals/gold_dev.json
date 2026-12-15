@@ -1,0 +1,38 @@
+{
+  "dev-11ba-class": {
+    "calls": [
+      {"tool": "lookup_residue", "arguments": {"dataset": "casbench", "pdb_id": "11ba", "chain": "A", "residue": 14, "icode": ""}}
+    ],
+    "expect": {
+      "found": true,
+      "site_label": "allosteric",
+      "frustration_class": "2",
+      "pred_binding_score_blank": false
+    }
+  },
+  "dev-missing": {
+    "calls": [
+      {"tool": "lookup_residue", "arguments": {"dataset": "casbench", "pdb_id": "9zzz", "chain": "A", "residue": 10, "icode": ""}}
+    ],
+    "expect": {"found": false}
+  },
+  "dev-blank-score": {
+    "calls": [
+      {"tool": "lookup_residue", "arguments": {"dataset": "casbench", "pdb_id": "1a9x", "chain": "A", "residue": 1038, "icode": ""}}
+    ],
+    "expect": {"found": true, "pred_binding_score_blank": true, "frustraiseq_blank": true}
+  },
+  "dev-11ba-sites": {
+    "calls": [
+      {"tool": "compare_sites", "arguments": {"dataset": "casbench", "pdb_id": "11ba"}}
+    ],
+    "expect": {"found": true, "counts": {"allosteric": 11, "catalytic": 58, "both": 0}}
+  },
+  "dev-11ba-both": {
+    "calls": [
+      {"tool": "lookup_residue", "arguments": {"dataset": "casbench", "pdb_id": "11ba", "chain": "A", "residue": 14, "icode": ""}},
+      {"tool": "compare_sites", "arguments": {"dataset": "casbench", "pdb_id": "11ba"}}
+    ],
+    "expect": {"found": true, "counts": {"allosteric": 11, "catalytic": 58, "both": 0}}
+  }
+}
