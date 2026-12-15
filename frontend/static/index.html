@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Frustration Agent</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1c2430;
+      --muted: #5c6b7a;
+      --line: #d5dde6;
+      --paper: #f4f7f8;
+      --card: #ffffff;
+      --accent: #0f6f6a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font: 16px/1.5 "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    main { max-width: 920px; margin: 0 auto; padding: 32px 20px 64px; }
+    h1 { font-size: 1.8rem; margin: 0 0 8px; }
+    h2 { font-size: 1.15rem; margin: 0 0 12px; }
+    p { margin: 0 0 12px; }
+    .lede { color: var(--muted); max-width: 68ch; }
+    section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px;
+      margin-top: 16px;
+    }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 10px; }
+    input, select, textarea, button {
+      font: inherit;
+      color: var(--ink);
+    }
+    input, select, textarea {
+      width: 100%;
+      margin-top: 4px;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+    textarea { min-height: 88px; resize: vertical; }
+    .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+    button {
+      background: var(--accent);
+      color: white;
+      border: 0;
+      border-radius: 8px;
+      padding: 8px 14px;
+      cursor: pointer;
+    }
+    button.secondary { background: #24527a; }
+    button:disabled { opacity: 0.6; cursor: wait; }
+    pre {
+      margin: 12px 0 0;
+      padding: 12px;
+      overflow: auto;
+      background: #102126;
+      color: #e7f2ef;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      line-height: 1.45;
+    }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Frustration Agent</h1>
+    <p class="lede">
+      Four read-only tools over the frustration tables. Ask a question or call
+      one tool. The page shows the tool output. It does not train a model or edit a table.
+    </p>
+
+    <section>
+      <h2>Ask</h2>
+      <p class="lede">With an API key, the model picks the tools. Without one, a small parser reads the dataset, PDB id, chain, and residue from the question.</p>
+      <label>Question
+        <textarea id="question">What is the frustration class of CASBench PDB 11ba chain A residue 14?</textarea>
+      </label>
+      <button id="ask">Run question</button>
+      <pre id="ask-out">Tool output will appear here.</pre>
+    </section>
+
+    <section>
+      <h2>Call one tool</h2>
+      <div class="row">
+        <label>Tool
+          <select id="tool">
+            <option value="lookup_residue">lookup_residue</option>
+            <option value="compare_sites">compare_sites</option>
+            <option value="score_sequence">score_sequence</option>
+            <option value="score_structure">score_structure</option>
+          </select>
+        </label>
+        <label>Dataset
+          <select id="dataset">
+            <option>casbench</option>
+            <option>allobench</option>
+            <option>allopockets</option>
+            <option>cryptobench</option>
+          </select>
+        </label>
+        <label>PDB id <input id="pdb" value="11ba"></label>
+        <label>Chain <input id="chain" value="A"></label>
+        <label>Residue <input id="residue" value="14"></label>
+        <label>Sequence <input id="sequence" placeholder="MQIFVKTLTG"></label>
+      </div>
+      <div class="actions">
+        <button id="call">Run tool</button>
+      </div>
+      <pre id="call-out">Tool output will appear here.</pre>
+    </section>
+
+    <section>
+      <h2>Demo</h2>
+      <p class="lede">The replay is a saved critic transcript. The ubiquitin check scores the FireProt example and compares it with the saved wild-type values. That check loads FrustraMPNN and takes a minute.</p>
+      <div class="actions">
+        <button class="secondary" id="replay">Show saved transcript</button>
+        <button class="secondary" id="ubiquitin">Run ubiquitin check</button>
+      </div>
+      <pre id="demo-out">Demo output will appear here.</pre>
+    </section>
+  </main>
+  <script>
+    const askOut = document.querySelector("#ask-out");
+    const callOut = document.querySelector("#call-out");
+    const demoOut = document.querySelector("#demo-out");
+
+    function show(node, value) {
+      node.textContent = typeof value === "string" ? value : JSON.stringify(value, null, 2);
+    }
+
+    async function post(url, body) {
+      const response = await fetch(url, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(body)
+      });
+      const payload = await response.json();
+      if (!response.ok) throw new Error(payload.error || response.statusText);
+      return payload;
+    }
+
+    document.querySelector("#ask").addEventListener("click", async (event) => {
+      event.target.disabled = true;
+      show(askOut, "Running.");
+      try {
+        show(askOut, await post("/api/ask", {question: document.querySelector("#question").value}));
+      } catch (error) {
+        show(askOut, error.message);
+      } finally {
+        event.target.disabled = false;
+      }
+    });
+
+    document.querySelector("#call").addEventListener("click", async (event) => {
+      const tool = document.querySelector("#tool").value;
+      let args = {};
+      if (tool === "lookup_residue") {
+        args = {
+          dataset: document.querySelector("#dataset").value,
+          pdb_id: document.querySelector("#pdb").value,
+          chain: document.querySelector("#chain").value,
+          residue: Number(document.querySelector("#residue").value),
+          icode: ""
+        };
+      } else if (tool === "compare_sites") {
+        args = {
+          dataset: document.querySelector("#dataset").value,
+          pdb_id: document.querySelector("#pdb").value,
+          chain: document.querySelector("#chain").value
+        };
+      } else if (tool === "score_sequence") {
+        args = {sequence: document.querySelector("#sequence").value};
+      } else {
+        args = {pdb_id: document.querySelector("#pdb").value};
+      }
+      event.target.disabled = true;
+      show(callOut, "Running.");
+      try {
+        show(callOut, await post("/api/call", {tool, arguments: args}));
+      } catch (error) {
+        show(callOut, error.message);
+      } finally {
+        event.target.disabled = false;
+      }
+    });
+
+    document.querySelector("#replay").addEventListener("click", async () => {
+      show(demoOut, "Loading.");
+      const response = await fetch("/api/replay");
+      show(demoOut, await response.json());
+    });
+
+    document.querySelector("#ubiquitin").addEventListener("click", async (event) => {
+      event.target.disabled = true;
+      show(demoOut, "Scoring ubiquitin. This loads the model.");
+      try {
+        show(demoOut, await post("/api/demo/ubiquitin", {}));
+      } catch (error) {
+        show(demoOut, error.message);
+      } finally {
+        event.target.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
