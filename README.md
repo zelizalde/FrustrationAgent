@@ -20,10 +20,10 @@ cd FrustrationAgent
 python -m pip install -r requirements.txt
 ```
 
-Install that into the environment that already has PyTorch, FrustraMPNN, and FrustrAI-Seq. The requirements file does not reinstall PyTorch. On the group DGX the command is:
+Install that into the environment that already has PyTorch, FrustraMPNN, and FrustrAI-Seq. The requirements file does not reinstall PyTorch. The scripts use `python3` on `PATH`. Set `FRUSTRA_PYTHON` when that interpreter is not the environment with the models. On the group DGX:
 
 ```bash
-/nfshome/zelizalde/miniconda3/envs/frustra/bin/python -m pip install -r requirements.txt
+export FRUSTRA_PYTHON=/nfshome/zelizalde/miniconda3/envs/frustra/bin/python
 ```
 
 The tables, structures, and model weights stay outside git. On this machine the defaults in `frustration_agent/paths.py` already point at them. Copy `.env.example` to `.env` only if those files move or you want a model API key.
@@ -54,17 +54,25 @@ The system prompt lists the four tools. The user's question is appended. The mod
 
 The demo is the page and `scripts/run_demo.sh`. It shows how to use the tools.
 
-Evaluations are separate, in `evals/`. `prompts_dev.json` is the set to edit against. `prompts_heldout.json` stays untouched until the system is finished. The gold files hold the expected tool results and are not part of the prompt. The starter set is small: simple, medium, and complex questions, including one question that asks for two tools. Grow the development set, and keep a mix of single-task and multi-task questions, before reporting a comparison. Run a finished check three times:
+Evaluations are separate, in `evals/`. The development set has one prompt for each behavior of the four tools: a lookup in each dataset, a missing residue, a blank score, a site comparison for each dataset, one question that uses two tools, a refusal, a sequence the model must not score, one short sequence, and ubiquitin. Three held-out prompts stay unused until the edits are finished. The gold files hold the expected results and are not part of the prompt.
+
+Each saved prompt records the tool result, the step count, the time, a short answer, whether that answer stays inside the tool rows, how many facts the answer states, and an estimated token count for the prompt plus the answer. The estimate is the character length divided by four. It is the same measure for every arm, and it is not a model bill.
+
+`scripts/run_evals.sh` runs the development set three times and writes the outputs to `evals/runs/`. `evals/runs/baseline.json` is the previous run. Name a run with `--arm` when the run is one specific change:
 
 ```bash
-PYTHONPATH=. /nfshome/zelizalde/miniconda3/envs/frustra/bin/python evals/run_evals.py --split dev --repeats 3
-PYTHONPATH=. /nfshome/zelizalde/miniconda3/envs/frustra/bin/python evals/run_evals.py --split heldout --repeats 3
+scripts/run_evals.sh
+scripts/run_evals.sh --arm current
+scripts/compare_evals.sh
+scripts/compare_evals.sh evals/runs/baseline.json evals/runs/arms/current.json evals/runs/arms/other.json
 ```
+
+Two files list prompts that started passing, prompts that started failing, and prompts whose answer, step count, detail, or token estimate changed. Three or more files are arms. The first file is the control.
 
 Unit tests check the cutoffs, the refusals, and the critic:
 
 ```bash
-PYTHONPATH=. /nfshome/zelizalde/miniconda3/envs/frustra/bin/python -m pytest
+PYTHONPATH=. python -m pytest
 ```
 
 ## What is not in this repository

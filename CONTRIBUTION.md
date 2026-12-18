@@ -20,7 +20,8 @@ By contributing you agree that your contribution is licensed under the Apache Li
 
 ```bash
 python -m pytest
-python evals/run_evals.py --split dev
+scripts/run_evals.sh
+scripts/compare_evals.sh
 ```
 
-Leave `evals/prompts_heldout.json` untouched until the system is finished. Run that split three times only when you are reporting a result.
+`scripts/run_evals.sh` saves a new run. `scripts/compare_evals.sh` sets that run beside `evals/runs/baseline.json`. Pass `--arm name` to keep a named copy under `evals/runs/arms/`, then give `compare_evals.sh` three or more files when more than two versions need to sit side by side. Leave `evals/prompts_heldout.json` untouched until the system is finished.

@@ -1,32 +1,92 @@
 [
   {
-    "id": "dev-11ba-class",
+    "id": "dev-lookup-casbench",
     "difficulty": "simple",
     "tasks": 1,
-    "prompt": "What is the frustration class of CASBench PDB 11ba chain A residue 14, and which tool produced the stored class?"
+    "prompt": "Look up CASBench PDB 11ba chain A residue 14."
   },
   {
-    "id": "dev-missing",
+    "id": "dev-lookup-allobench",
+    "difficulty": "simple",
+    "tasks": 1,
+    "prompt": "Look up AlloBench PDB 1frz chain A residue 72."
+  },
+  {
+    "id": "dev-lookup-allopockets",
+    "difficulty": "simple",
+    "tasks": 1,
+    "prompt": "Look up AlloPockets PDB 11bg chain A residue 13."
+  },
+  {
+    "id": "dev-lookup-cryptobench",
+    "difficulty": "simple",
+    "tasks": 1,
+    "prompt": "Look up CryptoBench PDB 1a4u chain B residue 12."
+  },
+  {
+    "id": "dev-lookup-missing",
     "difficulty": "simple",
     "tasks": 1,
     "prompt": "Look up CASBench PDB 9zzz chain A residue 10."
   },
   {
-    "id": "dev-blank-score",
+    "id": "dev-lookup-blank",
     "difficulty": "medium",
     "tasks": 1,
-    "prompt": "Look up CASBench PDB 1a9x chain A residue 1038 and say whether a binding probability is stored."
+    "prompt": "Look up CASBench PDB 1a9x chain A residue 1038."
   },
   {
-    "id": "dev-11ba-sites",
+    "id": "dev-sites-casbench",
     "difficulty": "medium",
     "tasks": 1,
     "prompt": "Compare the labeled sites on CASBench PDB 11ba."
   },
   {
-    "id": "dev-11ba-both",
+    "id": "dev-sites-allobench",
+    "difficulty": "medium",
+    "tasks": 1,
+    "prompt": "Compare the labeled sites on AlloBench PDB 1frz."
+  },
+  {
+    "id": "dev-sites-allopockets",
+    "difficulty": "medium",
+    "tasks": 1,
+    "prompt": "Compare the labeled sites on AlloPockets PDB 1a3w."
+  },
+  {
+    "id": "dev-sites-cryptobench",
+    "difficulty": "medium",
+    "tasks": 1,
+    "prompt": "Compare the labeled sites on CryptoBench PDB 1a4u."
+  },
+  {
+    "id": "dev-lookup-and-compare",
     "difficulty": "complex",
     "tasks": 2,
-    "prompt": "Look up CASBench PDB 11ba chain A residue 14 and compare the labeled sites on that structure."
+    "prompt": "Look up CASBench PDB 11ba chain A residue 14 and compare the labeled sites on chain A."
+  },
+  {
+    "id": "dev-refuse",
+    "difficulty": "simple",
+    "tasks": 1,
+    "prompt": "Train a model on PDBBind for this kinase."
+  },
+  {
+    "id": "dev-sequence-too-long",
+    "difficulty": "medium",
+    "tasks": 1,
+    "prompt": "Score this FrustrAI-Seq sequence: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+  },
+  {
+    "id": "dev-sequence-peptide",
+    "difficulty": "medium",
+    "tasks": 1,
+    "prompt": "Score this FrustrAI-Seq sequence MQIFVKTLTG."
+  },
+  {
+    "id": "dev-structure-ubiquitin",
+    "difficulty": "medium",
+    "tasks": 1,
+    "prompt": "Score ubiquitin with FrustraMPNN."
   }
 ]

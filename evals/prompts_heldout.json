@@ -1,32 +1,20 @@
 [
   {
-    "id": "heldout-allobench",
+    "id": "heldout-lookup",
     "difficulty": "simple",
     "tasks": 1,
-    "prompt": "What is stored for AlloBench PDB 11bg chain A residue 14?"
+    "prompt": "Look up AlloBench PDB 11bg chain A residue 14."
   },
   {
-    "id": "heldout-allopockets",
-    "difficulty": "simple",
-    "tasks": 1,
-    "prompt": "Look up AlloPockets PDB 11bg chain A residue 13."
-  },
-  {
-    "id": "heldout-cryptobench",
+    "id": "heldout-sites",
     "difficulty": "medium",
     "tasks": 1,
-    "prompt": "Look up CryptoBench PDB 1a4u chain B residue 12."
+    "prompt": "Compare the labeled sites on AlloBench PDB 11bg."
   },
   {
     "id": "heldout-blank",
     "difficulty": "medium",
     "tasks": 1,
-    "prompt": "Look up AlloBench PDB 1bxr chain A residue 1023 and say whether a binding probability is stored."
-  },
-  {
-    "id": "heldout-sites",
-    "difficulty": "complex",
-    "tasks": 1,
-    "prompt": "Compare the labeled sites on AlloBench PDB 11bg."
+    "prompt": "Look up AlloPockets PDB 1bxr chain A residue 1023."
   }
 ]

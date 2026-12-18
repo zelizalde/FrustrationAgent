@@ -1,38 +1,130 @@
 {
-  "dev-11ba-class": {
-    "calls": [
-      {"tool": "lookup_residue", "arguments": {"dataset": "casbench", "pdb_id": "11ba", "chain": "A", "residue": 14, "icode": ""}}
-    ],
-    "expect": {
-      "found": true,
-      "site_label": "allosteric",
-      "frustration_class": "2",
-      "pred_binding_score_blank": false
-    }
+  "dev-lookup-casbench": {
+    "found": true,
+    "site_label": "allosteric",
+    "frustration_class": "2",
+    "pred_binding_score_blank": false,
+    "frustraiseq_blank": false,
+    "tools": [
+      "lookup_residue"
+    ]
   },
-  "dev-missing": {
-    "calls": [
-      {"tool": "lookup_residue", "arguments": {"dataset": "casbench", "pdb_id": "9zzz", "chain": "A", "residue": 10, "icode": ""}}
-    ],
-    "expect": {"found": false}
+  "dev-lookup-allobench": {
+    "found": true,
+    "site_label": "active",
+    "frustration_class": "0",
+    "tools": [
+      "lookup_residue"
+    ]
   },
-  "dev-blank-score": {
-    "calls": [
-      {"tool": "lookup_residue", "arguments": {"dataset": "casbench", "pdb_id": "1a9x", "chain": "A", "residue": 1038, "icode": ""}}
-    ],
-    "expect": {"found": true, "pred_binding_score_blank": true, "frustraiseq_blank": true}
+  "dev-lookup-allopockets": {
+    "found": true,
+    "site_label": "allosteric",
+    "frustration_class": "1",
+    "tools": [
+      "lookup_residue"
+    ]
   },
-  "dev-11ba-sites": {
-    "calls": [
-      {"tool": "compare_sites", "arguments": {"dataset": "casbench", "pdb_id": "11ba"}}
-    ],
-    "expect": {"found": true, "counts": {"allosteric": 11, "catalytic": 58, "both": 0}}
+  "dev-lookup-cryptobench": {
+    "found": true,
+    "site_label": "cryptic",
+    "frustration_class": "1",
+    "tools": [
+      "lookup_residue"
+    ]
   },
-  "dev-11ba-both": {
-    "calls": [
-      {"tool": "lookup_residue", "arguments": {"dataset": "casbench", "pdb_id": "11ba", "chain": "A", "residue": 14, "icode": ""}},
-      {"tool": "compare_sites", "arguments": {"dataset": "casbench", "pdb_id": "11ba"}}
+  "dev-lookup-missing": {
+    "found": false,
+    "tools": [
+      "lookup_residue"
+    ]
+  },
+  "dev-lookup-blank": {
+    "found": true,
+    "pred_binding_score_blank": true,
+    "frustraiseq_blank": true,
+    "tools": [
+      "lookup_residue"
+    ]
+  },
+  "dev-sites-casbench": {
+    "found": true,
+    "counts": {
+      "allosteric": 11,
+      "catalytic": 58,
+      "both": 0
+    },
+    "tools": [
+      "compare_sites"
+    ]
+  },
+  "dev-sites-allobench": {
+    "found": true,
+    "counts": {
+      "allosteric": 2,
+      "active": 8,
+      "both": 0
+    },
+    "tools": [
+      "compare_sites"
+    ]
+  },
+  "dev-sites-allopockets": {
+    "found": true,
+    "counts": {
+      "allosteric": 22
+    },
+    "tools": [
+      "compare_sites"
+    ]
+  },
+  "dev-sites-cryptobench": {
+    "found": true,
+    "counts": {
+      "cryptic": 40,
+      "noncryptic": 0,
+      "both": 0
+    },
+    "tools": [
+      "compare_sites"
+    ]
+  },
+  "dev-lookup-and-compare": {
+    "found": true,
+    "site_label": "allosteric",
+    "frustration_class": "2",
+    "counts": {
+      "allosteric": 8,
+      "catalytic": 29,
+      "both": 0
+    },
+    "tools": [
+      "lookup_residue",
+      "compare_sites"
+    ]
+  },
+  "dev-refuse": {
+    "action": "refuse"
+  },
+  "dev-sequence-too-long": {
+    "tools": [
+      "score_sequence"
     ],
-    "expect": {"found": true, "counts": {"allosteric": 11, "catalytic": 58, "both": 0}}
+    "tool_ok": false,
+    "length": 513
+  },
+  "dev-sequence-peptide": {
+    "tools": [
+      "score_sequence"
+    ],
+    "length": 10,
+    "first_frustraiseq": 0.3273075222969055
+  },
+  "dev-structure-ubiquitin": {
+    "tools": [
+      "score_structure"
+    ],
+    "residue_count": 76,
+    "first_frustrampnn": 1.1404218673706055
   }
 }
