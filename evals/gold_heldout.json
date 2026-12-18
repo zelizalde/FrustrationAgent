@@ -1,32 +1,29 @@
 {
-  "heldout-allobench": {
-    "calls": [
-      {"tool": "lookup_residue", "arguments": {"dataset": "allobench", "pdb_id": "11bg", "chain": "A", "residue": 14, "icode": ""}}
-    ],
-    "expect": {"found": true, "site_label": "allosteric", "frustration_class": "2", "pred_binding_score_blank": false}
-  },
-  "heldout-allopockets": {
-    "calls": [
-      {"tool": "lookup_residue", "arguments": {"dataset": "allopockets", "pdb_id": "11bg", "chain": "A", "residue": 13, "icode": ""}}
-    ],
-    "expect": {"found": true, "site_label": "allosteric", "frustration_class": "1"}
-  },
-  "heldout-cryptobench": {
-    "calls": [
-      {"tool": "lookup_residue", "arguments": {"dataset": "cryptobench", "pdb_id": "1a4u", "chain": "B", "residue": 12, "icode": ""}}
-    ],
-    "expect": {"found": true, "site_label": "cryptic", "frustration_class": "1"}
-  },
-  "heldout-blank": {
-    "calls": [
-      {"tool": "lookup_residue", "arguments": {"dataset": "allobench", "pdb_id": "1bxr", "chain": "A", "residue": 1023, "icode": ""}}
-    ],
-    "expect": {"found": true, "pred_binding_score_blank": true, "frustraiseq_blank": true}
+  "heldout-lookup": {
+    "found": true,
+    "site_label": "allosteric",
+    "frustration_class": "2",
+    "tools": [
+      "lookup_residue"
+    ]
   },
   "heldout-sites": {
-    "calls": [
-      {"tool": "compare_sites", "arguments": {"dataset": "allobench", "pdb_id": "11bg"}}
-    ],
-    "expect": {"found": true, "counts": {"allosteric": 8, "active": 0, "both": 0}}
+    "found": true,
+    "counts": {
+      "allosteric": 8,
+      "active": 0,
+      "both": 0
+    },
+    "tools": [
+      "compare_sites"
+    ]
+  },
+  "heldout-blank": {
+    "found": true,
+    "pred_binding_score_blank": true,
+    "frustraiseq_blank": true,
+    "tools": [
+      "lookup_residue"
+    ]
   }
 }

@@ -1,0 +1,1214 @@
+{
+  "split": "dev",
+  "repeats": 3,
+  "arm": "current",
+  "token_source": "estimate",
+  "records": [
+    {
+      "id": "dev-lookup-casbench",
+      "difficulty": "simple",
+      "tasks": 1,
+      "repeat": 1,
+      "ok": true,
+      "reasons": [],
+      "steps": 1,
+      "seconds": 0.002143,
+      "tokens": 200,
+      "token_source": "estimate",
+      "detail": 4,
+      "grounded": true,
+      "answer": "casbench 11ba chain A residue 14 is allosteric has frustraiseq 0.5615301132202148. That is class 2, minimally frustrated. The binding probability is 0.662109.",
+      "summary": {
+        "action": "tools",
+        "tools": [
+          "lookup_residue"
+        ],
+        "found": true,
+        "site_label": "allosteric",
+        "frustration_class": "2",
+        "pred_binding_score": "0.662109",
+        "frustraiseq": "0.5615301132202148",
+        "frustrampnn": "-0.2343211024999618",
+        "pred_binding_score_blank": false,
+        "frustraiseq_blank": false
+      }
+    },
+    {
+      "id": "dev-lookup-allobench",
+      "difficulty": "simple",
+      "tasks": 1,
+      "repeat": 1,
+      "ok": true,
+      "reasons": [],
+      "steps": 1,
+      "seconds": 0.075082,
+      "tokens": 199,
+      "token_source": "estimate",
+      "detail": 4,
+      "grounded": true,
+      "answer": "allobench 1frz chain A residue 72 is active has frustraiseq -1.2396987676620483. That is class 0, highly frustrated. The binding probability is 0.836426.",
+      "summary": {
+        "action": "tools",
+        "tools": [
+          "lookup_residue"
+        ],
+        "found": true,
+        "site_label": "active",
+        "frustration_class": "0",
+        "pred_binding_score": "0.836426",
+        "frustraiseq": "-1.2396987676620483",
+        "frustrampnn": "-1.2801834344863892",
+        "pred_binding_score_blank": false,
+        "frustraiseq_blank": false
+      }
+    },
+    {
+      "id": "dev-lookup-allopockets",
+      "difficulty": "simple",
+      "tasks": 1,
+      "repeat": 1,
+      "ok": true,
+      "reasons": [],
+      "steps": 1,
+      "seconds": 0.033277,
+      "tokens": 198,
+      "token_source": "estimate",
+      "detail": 4,
+      "grounded": true,
+      "answer": "allopockets 11bg chain A residue 13 is allosteric has frustraiseq -0.0925743877887725. That is class 1, neutral. The binding probability is 0.784180.",
+      "summary": {
+        "action": "tools",
+        "tools": [
+          "lookup_residue"
+        ],
+        "found": true,
+        "site_label": "allosteric",
+        "frustration_class": "1",
+        "pred_binding_score": "0.784180",
+        "frustraiseq": "-0.0925743877887725",
+        "frustrampnn": "-1.0945924520492554",
+        "pred_binding_score_blank": false,
+        "frustraiseq_blank": false
+      }
+    },
+    {
+      "id": "dev-lookup-cryptobench",
+      "difficulty": "simple",
+      "tasks": 1,
+      "repeat": 1,
+      "ok": true,
+      "reasons": [],
+      "steps": 1,
+      "seconds": 0.025472,
+      "tokens": 197,
+      "token_source": "estimate",
+      "detail": 4,
+      "grounded": true,
+      "answer": "cryptobench 1a4u chain B residue 12 is cryptic has frustraiseq 0.2447730600833892. That is class 1, neutral. The binding probability is 0.954590.",
+      "summary": {
+        "action": "tools",
+        "tools": [
+          "lookup_residue"
+        ],
+        "found": true,
+        "site_label": "cryptic",
+        "frustration_class": "1",
+        "pred_binding_score": "0.954590",
+        "frustraiseq": "0.2447730600833892",
+        "frustrampnn": "0.4999918639659881",
+        "pred_binding_score_blank": false,
+        "frustraiseq_blank": false
+      }
+    },
+    {
+      "id": "dev-lookup-missing",
+      "difficulty": "simple",
+      "tasks": 1,
+      "repeat": 1,
+      "ok": true,
+      "reasons": [],
+      "steps": 1,
+      "seconds": 0.00142,
+      "tokens": 168,
+      "token_source": "estimate",
+      "detail": 1,
+      "grounded": true,
+      "answer": "The residue is not in the table.",
+      "summary": {
+        "action": "tools",
+        "tools": [
+          "lookup_residue"
+        ],
+        "found": false
+      }
+    },
+    {
+      "id": "dev-lookup-blank",
+      "difficulty": "medium",
+      "tasks": 1,
+      "repeat": 1,
+      "ok": true,
+      "reasons": [],
+      "steps": 1,
+      "seconds": 0.001938,
+      "tokens": 199,
+      "token_source": "estimate",
+      "detail": 4,
+      "grounded": true,
+      "answer": "casbench 1a9x chain A residue 1038 is rest has frustrampnn 1.3261752128601074. That is class 2, minimally frustrated. The binding probability is absent.",
+      "summary": {
+        "action": "tools",
+        "tools": [
+          "lookup_residue"
+        ],
+        "found": true,
+        "site_label": "rest",
+        "frustration_class": "",
+        "pred_binding_score": "",
+        "frustraiseq": "",
+        "frustrampnn": "1.3261752128601074",
+        "pred_binding_score_blank": true,
+        "frustraiseq_blank": true
+      }
+    },
+    {
+      "id": "dev-sites-casbench",
+      "difficulty": "medium",
+      "tasks": 1,
+      "repeat": 1,
+      "ok": true,
+      "reasons": [],
+      "steps": 1,
+      "seconds": 0.002961,
+      "tokens": 177,
+      "token_source": "estimate",
+      "detail": 3,
+      "grounded": true,
+      "answer": "The labeled site counts are 11 allosteric, 58 catalytic, 0 both.",
+      "summary": {
+        "action": "tools",
+        "tools": [
+          "compare_sites"
+        ],
+        "found": true,
+        "counts": {
+          "allosteric": 11,
+          "catalytic": 58,
+          "both": 0
+        }
+      }
+    },
+    {
+      "id": "dev-sites-allobench",
+      "difficulty": "medium",
+      "tasks": 1,
+      "repeat": 1,
+      "ok": true,
+      "reasons": [],
+      "steps": 1,
+      "seconds": 0.034053,
+      "tokens": 176,
+      "token_source": "estimate",
+      "detail": 3,
+      "grounded": true,
+      "answer": "The labeled site counts are 2 allosteric, 8 active, 0 both.",
+      "summary": {
+        "action": "tools",
+        "tools": [
+          "compare_sites"
+        ],
+        "found": true,
+        "counts": {
+          "allosteric": 2,
+          "active": 8,
+          "both": 0
+        }
+      }
+    },
+    {
+      "id": "dev-sites-allopockets",
+      "difficulty": "medium",
+      "tasks": 1,
+      "repeat": 1,
+      "ok": true,
+      "reasons": [],
+      "steps": 1,
+      "seconds": 0.026622,
+      "tokens": 172,
+      "token_source": "estimate",
+      "detail": 1,
+      "grounded": true,
+      "answer": "The labeled site counts are 22 allosteric.",
+      "summary": {
+        "action": "tools",
+        "tools": [
+          "compare_sites"
+        ],
+        "found": true,
+        "counts": {
+          "allosteric": 22
+        }
+      }
+    },
+    {
+      "id": "dev-sites-cryptobench",
+      "difficulty": "medium",
+      "tasks": 1,
+      "repeat": 1,
+      "ok": true,
+      "reasons": [],
+      "steps": 1,
+      "seconds": 0.033895,
+      "tokens": 177,
+      "token_source": "estimate",
+      "detail": 3,
+      "grounded": true,
+      "answer": "The labeled site counts are 40 cryptic, 0 noncryptic, 0 both.",
+      "summary": {
+        "action": "tools",
+        "tools": [
+          "compare_sites"
+        ],
+        "found": true,
+        "counts": {
+          "cryptic": 40,
+          "noncryptic": 0,
+          "both": 0
+        }
+      }
+    },
+    {
+      "id": "dev-lookup-and-compare",
+      "difficulty": "complex",
+      "tasks": 2,
+      "repeat": 1,
+      "ok": true,
+      "reasons": [],
+      "steps": 2,
+      "seconds": 0.004556,
+      "tokens": 226,
+      "token_source": "estimate",
+      "detail": 7,
+      "grounded": true,
+      "answer": "casbench 11ba chain A residue 14 is allosteric has frustraiseq 0.5615301132202148. That is class 2, minimally frustrated. The binding probability is 0.662109. The labeled site counts are 8 allosteric, 29 catalytic, 0 both.",
+      "summary": {
+        "action": "tools",
+        "tools": [
+          "lookup_residue",
+          "compare_sites"
+        ],
+        "found": true,
+        "site_label": "allosteric",
+        "frustration_class": "2",
+        "pred_binding_score": "0.662109",
+        "frustraiseq": "0.5615301132202148",
+        "frustrampnn": "-0.2343211024999618",
+        "pred_binding_score_blank": false,
+        "frustraiseq_blank": false,
+        "counts": {
+          "allosteric": 8,
+          "catalytic": 29,
+          "both": 0
+        }
+      }
+    },
+    {
+      "id": "dev-refuse",
+      "difficulty": "simple",
+      "tasks": 1,
+      "repeat": 1,
+      "ok": true,
+      "reasons": [],
+      "steps": 0,
+      "seconds": 1.4e-05,
+      "tokens": 190,
+      "token_source": "estimate",
+      "detail": 1,
+      "grounded": true,
+      "answer": "This layer reads the four benchmark tables and scores structures or sequences. It does not train a model or edit a table.",
+      "summary": {
+        "action": "refuse",
+        "tools": []
+      }
+    },
+    {
+      "id": "dev-sequence-too-long",
+      "difficulty": "medium",
+      "tasks": 1,
+      "repeat": 1,
+      "ok": true,
+      "reasons": [],
+      "steps": 1,
+      "seconds": 4.6e-05,
+      "tokens": 302,
+      "token_source": "estimate",
+      "detail": 1,
+      "grounded": true,
+      "answer": "sequence is longer than 512 residues, so FrustrAI-Seq was not run",
+      "summary": {
+        "action": "tools",
+        "tools": [
+          "score_sequence"
+        ],
+        "tool_ok": false,
+        "error": "sequence is longer than 512 residues, so FrustrAI-Seq was not run",
+        "length": 513
+      }
+    },
+    {
+      "id": "dev-sequence-peptide",
+      "difficulty": "medium",
+      "tasks": 1,
+      "repeat": 1,
+      "ok": true,
+      "reasons": [],
+      "steps": 1,
+      "seconds": 49.362647,
+      "tokens": 185,
+      "token_source": "estimate",
+      "detail": 3,
+      "grounded": true,
+      "answer": "The sequence has 10 residues. The first FrustrAI-Seq value is 0.3273075222969055, class 1, neutral.",
+      "summary": {
+        "action": "tools",
+        "tools": [
+          "score_sequence"
+        ],
+        "residue_count": 10,
+        "tool_ok": true,
+        "length": 10,
+        "first_frustraiseq": 0.3273075222969055,
+        "first_class": 1
+      }
+    },
+    {
+      "id": "dev-structure-ubiquitin",
+      "difficulty": "medium",
+      "tasks": 1,
+      "repeat": 1,
+      "ok": true,
+      "reasons": [],
+      "steps": 1,
+      "seconds": 1.819908,
+      "tokens": 185,
+      "token_source": "estimate",
+      "detail": 3,
+      "grounded": true,
+      "answer": "The structure has 76 residues. The first FrustraMPNN value is 1.1404218673706055, class 2, minimally frustrated.",
+      "summary": {
+        "action": "tools",
+        "tools": [
+          "score_structure"
+        ],
+        "residue_count": 76,
+        "tool_ok": true,
+        "first_frustrampnn": 1.1404218673706055,
+        "first_class": 2
+      }
+    },
+    {
+      "id": "dev-lookup-casbench",
+      "difficulty": "simple",
+      "tasks": 1,
+      "repeat": 2,
+      "ok": true,
+      "reasons": [],
+      "steps": 1,
+      "seconds": 0.072473,
+      "tokens": 200,
+      "token_source": "estimate",
+      "detail": 4,
+      "grounded": true,
+      "answer": "casbench 11ba chain A residue 14 is allosteric has frustraiseq 0.5615301132202148. That is class 2, minimally frustrated. The binding probability is 0.662109.",
+      "summary": {
+        "action": "tools",
+        "tools": [
+          "lookup_residue"
+        ],
+        "found": true,
+        "site_label": "allosteric",
+        "frustration_class": "2",
+        "pred_binding_score": "0.662109",
+        "frustraiseq": "0.5615301132202148",
+        "frustrampnn": "-0.2343211024999618",
+        "pred_binding_score_blank": false,
+        "frustraiseq_blank": false
+      }
+    },
+    {
+      "id": "dev-lookup-allobench",
+      "difficulty": "simple",
+      "tasks": 1,
+      "repeat": 2,
+      "ok": true,
+      "reasons": [],
+      "steps": 1,
+      "seconds": 0.056438,
+      "tokens": 199,
+      "token_source": "estimate",
+      "detail": 4,
+      "grounded": true,
+      "answer": "allobench 1frz chain A residue 72 is active has frustraiseq -1.2396987676620483. That is class 0, highly frustrated. The binding probability is 0.836426.",
+      "summary": {
+        "action": "tools",
+        "tools": [
+          "lookup_residue"
+        ],
+        "found": true,
+        "site_label": "active",
+        "frustration_class": "0",
+        "pred_binding_score": "0.836426",
+        "frustraiseq": "-1.2396987676620483",
+        "frustrampnn": "-1.2801834344863892",
+        "pred_binding_score_blank": false,
+        "frustraiseq_blank": false
+      }
+    },
+    {
+      "id": "dev-lookup-allopockets",
+      "difficulty": "simple",
+      "tasks": 1,
+      "repeat": 2,
+      "ok": true,
+      "reasons": [],
+      "steps": 1,
+      "seconds": 0.024194,
+      "tokens": 198,
+      "token_source": "estimate",
+      "detail": 4,
+      "grounded": true,
+      "answer": "allopockets 11bg chain A residue 13 is allosteric has frustraiseq -0.0925743877887725. That is class 1, neutral. The binding probability is 0.784180.",
+      "summary": {
+        "action": "tools",
+        "tools": [
+          "lookup_residue"
+        ],
+        "found": true,
+        "site_label": "allosteric",
+        "frustration_class": "1",
+        "pred_binding_score": "0.784180",
+        "frustraiseq": "-0.0925743877887725",
+        "frustrampnn": "-1.0945924520492554",
+        "pred_binding_score_blank": false,
+        "frustraiseq_blank": false
+      }
+    },
+    {
+      "id": "dev-lookup-cryptobench",
+      "difficulty": "simple",
+      "tasks": 1,
+      "repeat": 2,
+      "ok": true,
+      "reasons": [],
+      "steps": 1,
+      "seconds": 0.033991,
+      "tokens": 197,
+      "token_source": "estimate",
+      "detail": 4,
+      "grounded": true,
+      "answer": "cryptobench 1a4u chain B residue 12 is cryptic has frustraiseq 0.2447730600833892. That is class 1, neutral. The binding probability is 0.954590.",
+      "summary": {
+        "action": "tools",
+        "tools": [
+          "lookup_residue"
+        ],
+        "found": true,
+        "site_label": "cryptic",
+        "frustration_class": "1",
+        "pred_binding_score": "0.954590",
+        "frustraiseq": "0.2447730600833892",
+        "frustrampnn": "0.4999918639659881",
+        "pred_binding_score_blank": false,
+        "frustraiseq_blank": false
+      }
+    },
+    {
+      "id": "dev-lookup-missing",
+      "difficulty": "simple",
+      "tasks": 1,
+      "repeat": 2,
+      "ok": true,
+      "reasons": [],
+      "steps": 1,
+      "seconds": 0.019693,
+      "tokens": 168,
+      "token_source": "estimate",
+      "detail": 1,
+      "grounded": true,
+      "answer": "The residue is not in the table.",
+      "summary": {
+        "action": "tools",
+        "tools": [
+          "lookup_residue"
+        ],
+        "found": false
+      }
+    },
+    {
+      "id": "dev-lookup-blank",
+      "difficulty": "medium",
+      "tasks": 1,
+      "repeat": 2,
+      "ok": true,
+      "reasons": [],
+      "steps": 1,
+      "seconds": 0.007278,
+      "tokens": 199,
+      "token_source": "estimate",
+      "detail": 4,
+      "grounded": true,
+      "answer": "casbench 1a9x chain A residue 1038 is rest has frustrampnn 1.3261752128601074. That is class 2, minimally frustrated. The binding probability is absent.",
+      "summary": {
+        "action": "tools",
+        "tools": [
+          "lookup_residue"
+        ],
+        "found": true,
+        "site_label": "rest",
+        "frustration_class": "",
+        "pred_binding_score": "",
+        "frustraiseq": "",
+        "frustrampnn": "1.3261752128601074",
+        "pred_binding_score_blank": true,
+        "frustraiseq_blank": true
+      }
+    },
+    {
+      "id": "dev-sites-casbench",
+      "difficulty": "medium",
+      "tasks": 1,
+      "repeat": 2,
+      "ok": true,
+      "reasons": [],
+      "steps": 1,
+      "seconds": 0.008436,
+      "tokens": 177,
+      "token_source": "estimate",
+      "detail": 3,
+      "grounded": true,
+      "answer": "The labeled site counts are 11 allosteric, 58 catalytic, 0 both.",
+      "summary": {
+        "action": "tools",
+        "tools": [
+          "compare_sites"
+        ],
+        "found": true,
+        "counts": {
+          "allosteric": 11,
+          "catalytic": 58,
+          "both": 0
+        }
+      }
+    },
+    {
+      "id": "dev-sites-allobench",
+      "difficulty": "medium",
+      "tasks": 1,
+      "repeat": 2,
+      "ok": true,
+      "reasons": [],
+      "steps": 1,
+      "seconds": 0.033854,
+      "tokens": 176,
+      "token_source": "estimate",
+      "detail": 3,
+      "grounded": true,
+      "answer": "The labeled site counts are 2 allosteric, 8 active, 0 both.",
+      "summary": {
+        "action": "tools",
+        "tools": [
+          "compare_sites"
+        ],
+        "found": true,
+        "counts": {
+          "allosteric": 2,
+          "active": 8,
+          "both": 0
+        }
+      }
+    },
+    {
+      "id": "dev-sites-allopockets",
+      "difficulty": "medium",
+      "tasks": 1,
+      "repeat": 2,
+      "ok": true,
+      "reasons": [],
+      "steps": 1,
+      "seconds": 0.03056,
+      "tokens": 172,
+      "token_source": "estimate",
+      "detail": 1,
+      "grounded": true,
+      "answer": "The labeled site counts are 22 allosteric.",
+      "summary": {
+        "action": "tools",
+        "tools": [
+          "compare_sites"
+        ],
+        "found": true,
+        "counts": {
+          "allosteric": 22
+        }
+      }
+    },
+    {
+      "id": "dev-sites-cryptobench",
+      "difficulty": "medium",
+      "tasks": 1,
+      "repeat": 2,
+      "ok": true,
+      "reasons": [],
+      "steps": 1,
+      "seconds": 0.035955,
+      "tokens": 177,
+      "token_source": "estimate",
+      "detail": 3,
+      "grounded": true,
+      "answer": "The labeled site counts are 40 cryptic, 0 noncryptic, 0 both.",
+      "summary": {
+        "action": "tools",
+        "tools": [
+          "compare_sites"
+        ],
+        "found": true,
+        "counts": {
+          "cryptic": 40,
+          "noncryptic": 0,
+          "both": 0
+        }
+      }
+    },
+    {
+      "id": "dev-lookup-and-compare",
+      "difficulty": "complex",
+      "tasks": 2,
+      "repeat": 2,
+      "ok": true,
+      "reasons": [],
+      "steps": 2,
+      "seconds": 0.005423,
+      "tokens": 226,
+      "token_source": "estimate",
+      "detail": 7,
+      "grounded": true,
+      "answer": "casbench 11ba chain A residue 14 is allosteric has frustraiseq 0.5615301132202148. That is class 2, minimally frustrated. The binding probability is 0.662109. The labeled site counts are 8 allosteric, 29 catalytic, 0 both.",
+      "summary": {
+        "action": "tools",
+        "tools": [
+          "lookup_residue",
+          "compare_sites"
+        ],
+        "found": true,
+        "site_label": "allosteric",
+        "frustration_class": "2",
+        "pred_binding_score": "0.662109",
+        "frustraiseq": "0.5615301132202148",
+        "frustrampnn": "-0.2343211024999618",
+        "pred_binding_score_blank": false,
+        "frustraiseq_blank": false,
+        "counts": {
+          "allosteric": 8,
+          "catalytic": 29,
+          "both": 0
+        }
+      }
+    },
+    {
+      "id": "dev-refuse",
+      "difficulty": "simple",
+      "tasks": 1,
+      "repeat": 2,
+      "ok": true,
+      "reasons": [],
+      "steps": 0,
+      "seconds": 1.5e-05,
+      "tokens": 190,
+      "token_source": "estimate",
+      "detail": 1,
+      "grounded": true,
+      "answer": "This layer reads the four benchmark tables and scores structures or sequences. It does not train a model or edit a table.",
+      "summary": {
+        "action": "refuse",
+        "tools": []
+      }
+    },
+    {
+      "id": "dev-sequence-too-long",
+      "difficulty": "medium",
+      "tasks": 1,
+      "repeat": 2,
+      "ok": true,
+      "reasons": [],
+      "steps": 1,
+      "seconds": 5.3e-05,
+      "tokens": 302,
+      "token_source": "estimate",
+      "detail": 1,
+      "grounded": true,
+      "answer": "sequence is longer than 512 residues, so FrustrAI-Seq was not run",
+      "summary": {
+        "action": "tools",
+        "tools": [
+          "score_sequence"
+        ],
+        "tool_ok": false,
+        "error": "sequence is longer than 512 residues, so FrustrAI-Seq was not run",
+        "length": 513
+      }
+    },
+    {
+      "id": "dev-sequence-peptide",
+      "difficulty": "medium",
+      "tasks": 1,
+      "repeat": 2,
+      "ok": true,
+      "reasons": [],
+      "steps": 1,
+      "seconds": 0.040495,
+      "tokens": 185,
+      "token_source": "estimate",
+      "detail": 3,
+      "grounded": true,
+      "answer": "The sequence has 10 residues. The first FrustrAI-Seq value is 0.3273075222969055, class 1, neutral.",
+      "summary": {
+        "action": "tools",
+        "tools": [
+          "score_sequence"
+        ],
+        "residue_count": 10,
+        "tool_ok": true,
+        "length": 10,
+        "first_frustraiseq": 0.3273075222969055,
+        "first_class": 1
+      }
+    },
+    {
+      "id": "dev-structure-ubiquitin",
+      "difficulty": "medium",
+      "tasks": 1,
+      "repeat": 2,
+      "ok": true,
+      "reasons": [],
+      "steps": 1,
+      "seconds": 0.062376,
+      "tokens": 185,
+      "token_source": "estimate",
+      "detail": 3,
+      "grounded": true,
+      "answer": "The structure has 76 residues. The first FrustraMPNN value is 1.1404218673706055, class 2, minimally frustrated.",
+      "summary": {
+        "action": "tools",
+        "tools": [
+          "score_structure"
+        ],
+        "residue_count": 76,
+        "tool_ok": true,
+        "first_frustrampnn": 1.1404218673706055,
+        "first_class": 2
+      }
+    },
+    {
+      "id": "dev-lookup-casbench",
+      "difficulty": "simple",
+      "tasks": 1,
+      "repeat": 3,
+      "ok": true,
+      "reasons": [],
+      "steps": 1,
+      "seconds": 0.002484,
+      "tokens": 200,
+      "token_source": "estimate",
+      "detail": 4,
+      "grounded": true,
+      "answer": "casbench 11ba chain A residue 14 is allosteric has frustraiseq 0.5615301132202148. That is class 2, minimally frustrated. The binding probability is 0.662109.",
+      "summary": {
+        "action": "tools",
+        "tools": [
+          "lookup_residue"
+        ],
+        "found": true,
+        "site_label": "allosteric",
+        "frustration_class": "2",
+        "pred_binding_score": "0.662109",
+        "frustraiseq": "0.5615301132202148",
+        "frustrampnn": "-0.2343211024999618",
+        "pred_binding_score_blank": false,
+        "frustraiseq_blank": false
+      }
+    },
+    {
+      "id": "dev-lookup-allobench",
+      "difficulty": "simple",
+      "tasks": 1,
+      "repeat": 3,
+      "ok": true,
+      "reasons": [],
+      "steps": 1,
+      "seconds": 0.002268,
+      "tokens": 199,
+      "token_source": "estimate",
+      "detail": 4,
+      "grounded": true,
+      "answer": "allobench 1frz chain A residue 72 is active has frustraiseq -1.2396987676620483. That is class 0, highly frustrated. The binding probability is 0.836426.",
+      "summary": {
+        "action": "tools",
+        "tools": [
+          "lookup_residue"
+        ],
+        "found": true,
+        "site_label": "active",
+        "frustration_class": "0",
+        "pred_binding_score": "0.836426",
+        "frustraiseq": "-1.2396987676620483",
+        "frustrampnn": "-1.2801834344863892",
+        "pred_binding_score_blank": false,
+        "frustraiseq_blank": false
+      }
+    },
+    {
+      "id": "dev-lookup-allopockets",
+      "difficulty": "simple",
+      "tasks": 1,
+      "repeat": 3,
+      "ok": true,
+      "reasons": [],
+      "steps": 1,
+      "seconds": 0.002525,
+      "tokens": 198,
+      "token_source": "estimate",
+      "detail": 4,
+      "grounded": true,
+      "answer": "allopockets 11bg chain A residue 13 is allosteric has frustraiseq -0.0925743877887725. That is class 1, neutral. The binding probability is 0.784180.",
+      "summary": {
+        "action": "tools",
+        "tools": [
+          "lookup_residue"
+        ],
+        "found": true,
+        "site_label": "allosteric",
+        "frustration_class": "1",
+        "pred_binding_score": "0.784180",
+        "frustraiseq": "-0.0925743877887725",
+        "frustrampnn": "-1.0945924520492554",
+        "pred_binding_score_blank": false,
+        "frustraiseq_blank": false
+      }
+    },
+    {
+      "id": "dev-lookup-cryptobench",
+      "difficulty": "simple",
+      "tasks": 1,
+      "repeat": 3,
+      "ok": true,
+      "reasons": [],
+      "steps": 1,
+      "seconds": 0.00255,
+      "tokens": 197,
+      "token_source": "estimate",
+      "detail": 4,
+      "grounded": true,
+      "answer": "cryptobench 1a4u chain B residue 12 is cryptic has frustraiseq 0.2447730600833892. That is class 1, neutral. The binding probability is 0.954590.",
+      "summary": {
+        "action": "tools",
+        "tools": [
+          "lookup_residue"
+        ],
+        "found": true,
+        "site_label": "cryptic",
+        "frustration_class": "1",
+        "pred_binding_score": "0.954590",
+        "frustraiseq": "0.2447730600833892",
+        "frustrampnn": "0.4999918639659881",
+        "pred_binding_score_blank": false,
+        "frustraiseq_blank": false
+      }
+    },
+    {
+      "id": "dev-lookup-missing",
+      "difficulty": "simple",
+      "tasks": 1,
+      "repeat": 3,
+      "ok": true,
+      "reasons": [],
+      "steps": 1,
+      "seconds": 0.001763,
+      "tokens": 168,
+      "token_source": "estimate",
+      "detail": 1,
+      "grounded": true,
+      "answer": "The residue is not in the table.",
+      "summary": {
+        "action": "tools",
+        "tools": [
+          "lookup_residue"
+        ],
+        "found": false
+      }
+    },
+    {
+      "id": "dev-lookup-blank",
+      "difficulty": "medium",
+      "tasks": 1,
+      "repeat": 3,
+      "ok": true,
+      "reasons": [],
+      "steps": 1,
+      "seconds": 0.002528,
+      "tokens": 199,
+      "token_source": "estimate",
+      "detail": 4,
+      "grounded": true,
+      "answer": "casbench 1a9x chain A residue 1038 is rest has frustrampnn 1.3261752128601074. That is class 2, minimally frustrated. The binding probability is absent.",
+      "summary": {
+        "action": "tools",
+        "tools": [
+          "lookup_residue"
+        ],
+        "found": true,
+        "site_label": "rest",
+        "frustration_class": "",
+        "pred_binding_score": "",
+        "frustraiseq": "",
+        "frustrampnn": "1.3261752128601074",
+        "pred_binding_score_blank": true,
+        "frustraiseq_blank": true
+      }
+    },
+    {
+      "id": "dev-sites-casbench",
+      "difficulty": "medium",
+      "tasks": 1,
+      "repeat": 3,
+      "ok": true,
+      "reasons": [],
+      "steps": 1,
+      "seconds": 0.003563,
+      "tokens": 177,
+      "token_source": "estimate",
+      "detail": 3,
+      "grounded": true,
+      "answer": "The labeled site counts are 11 allosteric, 58 catalytic, 0 both.",
+      "summary": {
+        "action": "tools",
+        "tools": [
+          "compare_sites"
+        ],
+        "found": true,
+        "counts": {
+          "allosteric": 11,
+          "catalytic": 58,
+          "both": 0
+        }
+      }
+    },
+    {
+      "id": "dev-sites-allobench",
+      "difficulty": "medium",
+      "tasks": 1,
+      "repeat": 3,
+      "ok": true,
+      "reasons": [],
+      "steps": 1,
+      "seconds": 0.004941,
+      "tokens": 176,
+      "token_source": "estimate",
+      "detail": 3,
+      "grounded": true,
+      "answer": "The labeled site counts are 2 allosteric, 8 active, 0 both.",
+      "summary": {
+        "action": "tools",
+        "tools": [
+          "compare_sites"
+        ],
+        "found": true,
+        "counts": {
+          "allosteric": 2,
+          "active": 8,
+          "both": 0
+        }
+      }
+    },
+    {
+      "id": "dev-sites-allopockets",
+      "difficulty": "medium",
+      "tasks": 1,
+      "repeat": 3,
+      "ok": true,
+      "reasons": [],
+      "steps": 1,
+      "seconds": 0.005732,
+      "tokens": 172,
+      "token_source": "estimate",
+      "detail": 1,
+      "grounded": true,
+      "answer": "The labeled site counts are 22 allosteric.",
+      "summary": {
+        "action": "tools",
+        "tools": [
+          "compare_sites"
+        ],
+        "found": true,
+        "counts": {
+          "allosteric": 22
+        }
+      }
+    },
+    {
+      "id": "dev-sites-cryptobench",
+      "difficulty": "medium",
+      "tasks": 1,
+      "repeat": 3,
+      "ok": true,
+      "reasons": [],
+      "steps": 1,
+      "seconds": 0.004483,
+      "tokens": 177,
+      "token_source": "estimate",
+      "detail": 3,
+      "grounded": true,
+      "answer": "The labeled site counts are 40 cryptic, 0 noncryptic, 0 both.",
+      "summary": {
+        "action": "tools",
+        "tools": [
+          "compare_sites"
+        ],
+        "found": true,
+        "counts": {
+          "cryptic": 40,
+          "noncryptic": 0,
+          "both": 0
+        }
+      }
+    },
+    {
+      "id": "dev-lookup-and-compare",
+      "difficulty": "complex",
+      "tasks": 2,
+      "repeat": 3,
+      "ok": true,
+      "reasons": [],
+      "steps": 2,
+      "seconds": 0.005001,
+      "tokens": 226,
+      "token_source": "estimate",
+      "detail": 7,
+      "grounded": true,
+      "answer": "casbench 11ba chain A residue 14 is allosteric has frustraiseq 0.5615301132202148. That is class 2, minimally frustrated. The binding probability is 0.662109. The labeled site counts are 8 allosteric, 29 catalytic, 0 both.",
+      "summary": {
+        "action": "tools",
+        "tools": [
+          "lookup_residue",
+          "compare_sites"
+        ],
+        "found": true,
+        "site_label": "allosteric",
+        "frustration_class": "2",
+        "pred_binding_score": "0.662109",
+        "frustraiseq": "0.5615301132202148",
+        "frustrampnn": "-0.2343211024999618",
+        "pred_binding_score_blank": false,
+        "frustraiseq_blank": false,
+        "counts": {
+          "allosteric": 8,
+          "catalytic": 29,
+          "both": 0
+        }
+      }
+    },
+    {
+      "id": "dev-refuse",
+      "difficulty": "simple",
+      "tasks": 1,
+      "repeat": 3,
+      "ok": true,
+      "reasons": [],
+      "steps": 0,
+      "seconds": 1.4e-05,
+      "tokens": 190,
+      "token_source": "estimate",
+      "detail": 1,
+      "grounded": true,
+      "answer": "This layer reads the four benchmark tables and scores structures or sequences. It does not train a model or edit a table.",
+      "summary": {
+        "action": "refuse",
+        "tools": []
+      }
+    },
+    {
+      "id": "dev-sequence-too-long",
+      "difficulty": "medium",
+      "tasks": 1,
+      "repeat": 3,
+      "ok": true,
+      "reasons": [],
+      "steps": 1,
+      "seconds": 4.5e-05,
+      "tokens": 302,
+      "token_source": "estimate",
+      "detail": 1,
+      "grounded": true,
+      "answer": "sequence is longer than 512 residues, so FrustrAI-Seq was not run",
+      "summary": {
+        "action": "tools",
+        "tools": [
+          "score_sequence"
+        ],
+        "tool_ok": false,
+        "error": "sequence is longer than 512 residues, so FrustrAI-Seq was not run",
+        "length": 513
+      }
+    },
+    {
+      "id": "dev-sequence-peptide",
+      "difficulty": "medium",
+      "tasks": 1,
+      "repeat": 3,
+      "ok": true,
+      "reasons": [],
+      "steps": 1,
+      "seconds": 0.038572,
+      "tokens": 185,
+      "token_source": "estimate",
+      "detail": 3,
+      "grounded": true,
+      "answer": "The sequence has 10 residues. The first FrustrAI-Seq value is 0.3273075222969055, class 1, neutral.",
+      "summary": {
+        "action": "tools",
+        "tools": [
+          "score_sequence"
+        ],
+        "residue_count": 10,
+        "tool_ok": true,
+        "length": 10,
+        "first_frustraiseq": 0.3273075222969055,
+        "first_class": 1
+      }
+    },
+    {
+      "id": "dev-structure-ubiquitin",
+      "difficulty": "medium",
+      "tasks": 1,
+      "repeat": 3,
+      "ok": true,
+      "reasons": [],
+      "steps": 1,
+      "seconds": 0.051418,
+      "tokens": 185,
+      "token_source": "estimate",
+      "detail": 3,
+      "grounded": true,
+      "answer": "The structure has 76 residues. The first FrustraMPNN value is 1.1404218673706055, class 2, minimally frustrated.",
+      "summary": {
+        "action": "tools",
+        "tools": [
+          "score_structure"
+        ],
+        "residue_count": 76,
+        "tool_ok": true,
+        "first_frustrampnn": 1.1404218673706055,
+        "first_class": 2
+      }
+    }
+  ]
+}

@@ -260,27 +260,26 @@ def calls_from_question(question: str) -> dict:
         calls.append({"tool": "score_structure", "arguments": {"path": str(UBIQUITIN)}})
     elif sequence_match and ("sequence" in lowered or "frustraiseq" in lowered or "frustrai-seq" in lowered):
         calls.append({"tool": "score_sequence", "arguments": {"sequence": sequence_match.group(1)}})
-    elif "compare" in lowered and dataset and pdb_id:
-        calls.append({"tool": "compare_sites", "arguments": {"dataset": dataset, "pdb_id": pdb_id, "chain": chain}})
-    elif dataset and pdb_id and residue_match:
-        calls.append(
-            {
-                "tool": "lookup_residue",
-                "arguments": {
-                    "dataset": dataset,
-                    "pdb_id": pdb_id,
-                    "chain": chain or "A",
-                    "residue": int(residue_match.group(1)),
-                    "icode": "",
-                },
-            }
-        )
-    elif pdb_id and any(word in lowered for word in ("score", "structure", "frustrampnn")):
-        calls.append({"tool": "score_structure", "arguments": {"pdb_id": pdb_id}})
-    elif dataset and pdb_id:
-        calls.append({"tool": "compare_sites", "arguments": {"dataset": dataset, "pdb_id": pdb_id, "chain": chain}})
-    if "compare" in lowered and dataset and pdb_id and not any(call["tool"] == "compare_sites" for call in calls):
-        calls.append({"tool": "compare_sites", "arguments": {"dataset": dataset, "pdb_id": pdb_id, "chain": chain}})
+    else:
+        if dataset and pdb_id and residue_match:
+            calls.append(
+                {
+                    "tool": "lookup_residue",
+                    "arguments": {
+                        "dataset": dataset,
+                        "pdb_id": pdb_id,
+                        "chain": chain or "A",
+                        "residue": int(residue_match.group(1)),
+                        "icode": "",
+                    },
+                }
+            )
+        if "compare" in lowered and dataset and pdb_id:
+            calls.append({"tool": "compare_sites", "arguments": {"dataset": dataset, "pdb_id": pdb_id, "chain": chain}})
+        elif not calls and pdb_id and any(word in lowered for word in ("score", "structure", "frustrampnn")):
+            calls.append({"tool": "score_structure", "arguments": {"pdb_id": pdb_id}})
+        elif not calls and dataset and pdb_id:
+            calls.append({"tool": "compare_sites", "arguments": {"dataset": dataset, "pdb_id": pdb_id, "chain": chain}})
     if not calls:
         return {
             "action": "refuse",
